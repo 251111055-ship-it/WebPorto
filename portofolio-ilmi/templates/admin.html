@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dasbor{% endblock %}
+{% block body %}plain{% endblock %}
+{% block content %}
+<main class="panel">
+  <div class="bar"><h1>Dasbor pengelola</h1>
+    <span><a href="{{ url_for('index') }}">Lihat situs</a> <a href="{{ url_for('logout') }}">Keluar</a></span></div>
+  {% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+
+  <h2>Foto profil</h2>
+  <form method="post" action="{{ url_for('upload_foto') }}" enctype="multipart/form-data" class="bar">
+    <img class="thumb" src="{{ url_for('static', filename=p.foto or 'foto.jpg') }}" alt="Foto profil saat ini">
+    <input type="file" name="foto" accept="image/*" required>
+    <button>Unggah foto</button>
+  </form>
+
+  <h2>Profil</h2>
+  <form method="post" action="{{ url_for('save_profile') }}" class="two">
+    {% for f, l in [('name','Nama'),('nim','NIM'),('kelas','Kelas'),('campus','Kampus'),('role','Peran'),('email','Email'),('github','Link GitHub')] %}
+    <label>{{ l }} <input name="{{ f }}" value="{{ p[f] or '' }}"></label>{% endfor %}
+    <label class="full">Bio <textarea name="bio" rows="3" maxlength="600">{{ p.bio }}</textarea></label>
+    <button>Simpan profil</button>
+  </form>
+
+  {% for k, label in kinds.items() %}
+  <div class="bar"><h2>{{ label }}</h2><a class="btn" href="{{ url_for('add', kind=k) }}">Tambah {{ label.lower() }}</a></div>
+  <table>{% for r in rows if r.kind == k %}
+    <tr><td><b>{{ r.title }}</b><br><small>{{ r.subtitle }} {{ r.period }}</small></td>
+    <td class="act"><a href="{{ url_for('edit', eid=r.id) }}">Ubah</a>
+      <form method="post" action="{{ url_for('delete', eid=r.id) }}" onsubmit="return confirm('Hapus data ini?')">
+      <button class="link">Hapus</button></form></td></tr>
+  {% else %}<tr><td>Belum ada data.</td></tr>{% endfor %}</table>
+  {% endfor %}
+</main>
+{% endblock %}

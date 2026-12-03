@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} | Portofolio{% endblock %}
+{% block content %}
+<div class="progress"></div>
+<nav class="nav"><a href="#top">{{ p.name.split()[0] }}</a>
+  <span><a href="#proyek">Proyek</a><a href="#skill">Skill</a><a href="#riwayat">Riwayat</a></span></nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1 data-hero>{{ p.name }}</h1>
+    <p class="lead reveal">{{ p.role }}, {{ p.campus }}.<br>NIM {{ p.nim }}, kelas {{ p.kelas }}.</p>
+    <p class="reveal">{{ p.bio }}</p>
+  </div>
+  <figure class="hero-photo"><img src="{{ url_for('static', filename=p.foto or 'foto.jpg') }}" alt="Foto {{ p.name }}"></figure>
+</header>
+
+<div class="facts">
+  <div><b data-count="{{ by.project|length }}">{{ by.project|length }}</b><span>proyek dan tugas</span></div>
+  <div><b data-count="{{ by.skill|length }}">{{ by.skill|length }}</b><span>skill dipelajari</span></div>
+  <div><b>{{ p.kelas }}</b><span>kelas</span></div>
+  <div><b>{{ p.nim }}</b><span>NIM</span></div>
+</div>
+
+{% if by.skill %}
+<div class="band" aria-hidden="true"><div class="marquee"><div class="track">
+  {% for n in range(2) %}<div>{% for r in by.skill %}<span>{{ r.title }}</span>{% endfor %}</div>{% endfor %}
+</div></div></div>
+{% endif %}
+
+<section id="proyek">
+  <h2 data-split>Tugas dan proyek semester ini</h2>
+  {% for r in by.project %}
+  <article class="row reveal"><span class="when">{{ r.period }}</span>
+    <div><h3>{{ r.title }}</h3><small>{{ r.subtitle }}</small><p>{{ r.description }}</p>
+    {% if r.link %}<a href="{{ r.link }}" target="_blank" rel="noopener">Lihat hasilnya</a>{% endif %}</div>
+  </article>
+  {% else %}<p>Belum ada proyek.</p>{% endfor %}
+</section>
+
+<section id="skill">
+  <h2 data-split>Yang sedang saya pelajari</h2>
+  <ul class="skills">{% for r in by.skill %}<li class="reveal">{{ r.title }}</li>{% endfor %}</ul>
+</section>
+
+<section id="riwayat">
+  <h2 data-split>Pendidikan dan pengalaman</h2>
+  {% for r in by.education + by.experience %}
+  <div class="row reveal"><span class="when">{{ r.period }}</span>
+    <div><h3>{{ r.title }}</h3><small>{{ r.subtitle }}</small>{% if r.description %}<p>{{ r.description }}</p>{% endif %}</div></div>
+  {% endfor %}
+</section>
+
+<footer>
+  <h2 data-split>{% if p.email or p.github %}Hubungi saya{% else %}Terima kasih sudah berkunjung{% endif %}</h2>
+  {% if p.email or p.github %}<p class="reveal">{% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}
+  {% if p.github %} <a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}</p>{% endif %}
+  <small>Dibuat untuk UTS Pemrograman Web, UNU Yogyakarta. <a href="{{ url_for('login') }}">Masuk pengelola</a></small>
+</footer>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+{% endblock %}

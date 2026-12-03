@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Form {{ label }}{% endblock %}
+{% block body %}plain{% endblock %}
+{% block content %}
+<main class="panel narrow">
+  <h1>{{ label }}</h1>
+  {% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+  <form method="post">
+    <label>Judul <input name="title" value="{{ e.title or '' }}" required maxlength="100"></label>
+    <label>Subjudul <input name="subtitle" value="{{ e.subtitle or '' }}" maxlength="100"></label>
+    <label>Periode <input name="period" value="{{ e.period or '' }}" maxlength="40"></label>
+    <label>Deskripsi <textarea name="description" rows="4" maxlength="500">{{ e.description or '' }}</textarea></label>
+    <label>Link <input name="link" value="{{ e.link or '' }}" placeholder="https://"></label>
+    <button>Simpan</button> <a href="{{ url_for('admin') }}">Batal</a>
+  </form>
+</main>
+{% endblock %}
